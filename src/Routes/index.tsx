@@ -6,6 +6,11 @@ import { Login } from "../Pages/Auth/Login";
 import { ProtectedRoute } from "./ProtectedRoutes";
 import { Unauthorized } from "../Pages/Auth/Unauthorized";
 import { DashboardHome } from "../Pages/Dashboard/DashboardHome";
+import Explore from "../Pages/Website/Pages/Explore";
+import Food from "../Pages/Website/Pages/Food";
+import Home from "../Pages/Website/Pages/Home";
+import Life from "../Pages/Website/Pages/Life";
+import Stay from "../Pages/Website/Pages/Stay";
 import { getFlattenedRoutes } from "../config/navigation";
 
 export const RouteErrorBoundary = () => {
@@ -86,10 +91,26 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     errorElement: <RouteErrorBoundary />,
     children: [
-      // Root redirect
+      // Public website
       {
         path: "/",
-        element: <Navigate to="/dashboard" replace />,
+        element: <Home />,
+      },
+      {
+        path: "/stay",
+        element: <Stay />,
+      },
+      {
+        path: "/life",
+        element: <Life />,
+      },
+      {
+        path: "/food",
+        element: <Food />,
+      },
+      {
+        path: "/explore",
+        element: <Explore />,
       },
 
       // Auth Routes
