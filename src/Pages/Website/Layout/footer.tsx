@@ -4,13 +4,10 @@ import MobileChatBar from "../Components/MobileChatBar";
 import {
   SERVICES_LIST,
   SITE_CONFIG,
-  createWhatsAppUrl,
 } from "../utils/whatsapp";
 
 const Footer = () => {
-  const assistantUrl = createWhatsAppUrl(
-    "Hi Ibhanan Assistant, I need help choosing the right home care service in Guwahati.",
-  );
+  const assistantUrl = SITE_CONFIG.assistantChatUrl;
 
   const quickLinks = [
     { name: "Home", href: "/" },

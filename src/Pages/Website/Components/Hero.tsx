@@ -1,10 +1,8 @@
 import { Sparkles } from "lucide-react";
-import { createWhatsAppUrl } from "../utils/whatsapp";
+import { SITE_CONFIG, createWhatsAppUrl } from "../utils/whatsapp";
 
 const Hero = () => {
-  const chatUrl = createWhatsAppUrl(
-    "Hi Ibhanan Assistant, I would like to learn about Elder Care at Home services in Guwahati.",
-  );
+  const chatUrl = SITE_CONFIG.assistantChatUrl;
   const callbackUrl = createWhatsAppUrl(
     "Hi Ibhanan Home Care Service, please call me back regarding Elder Care at Home.",
   );

@@ -1,10 +1,8 @@
 import { Sparkles, ArrowUpRight } from "lucide-react";
-import { createWhatsAppUrl } from "../utils/whatsapp";
+import { SITE_CONFIG } from "../utils/whatsapp";
 
 const MobileChatBar = () => {
-  const chatUrl = createWhatsAppUrl(
-    "Hi Ibhanan Assistant, I would like personalized home care options, pricing, and availability in Guwahati.",
-  );
+  const chatUrl = SITE_CONFIG.assistantChatUrl;
 
   return (
     <div

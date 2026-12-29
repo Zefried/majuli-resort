@@ -5,6 +5,7 @@ export const SITE_CONFIG = {
   city: "Guwahati, Assam",
   phoneDisplay: "+91 91270 12345",
   whatsappNumber: "919127012345",
+  assistantChatUrl: "https://apexocta.in/nursing-care/ibhanan-home-care",
   email: "care@ibhanan.in",
   year: 2026,
 };

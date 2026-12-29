@@ -1,10 +1,8 @@
 import { Sparkles, ArrowRight } from "lucide-react";
-import { createWhatsAppUrl } from "../utils/whatsapp";
+import { SITE_CONFIG } from "../utils/whatsapp";
 
 const AssistantBanner = () => {
-  const chatUrl = createWhatsAppUrl(
-    "Hi Ibhanan Assistant, please share personalized care options, pricing, and availability.",
-  );
+  const chatUrl = SITE_CONFIG.assistantChatUrl;
 
   return (
     <section className="bg-[#FAF8F3] pb-16 md:pb-20">

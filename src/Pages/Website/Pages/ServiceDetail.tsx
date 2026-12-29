@@ -22,7 +22,7 @@ import HowItWorks from "../Components/HowItWorks";
 import AssistantBanner from "../Components/AssistantBanner";
 import Footer from "../Layout/footer";
 import { SERVICES_DATA } from "../data/servicesData";
-import { createWhatsAppUrl } from "../utils/whatsapp";
+import { SITE_CONFIG, createWhatsAppUrl } from "../utils/whatsapp";
 
 const featureIcons = [Heart, Pill, Dumbbell, ShieldCheck];
 const planIcons = [CalendarDays, Sun, Moon];
@@ -36,9 +36,7 @@ const ServiceDetail = () => {
     return <Navigate to="/" replace />;
   }
 
-  const chatUrl = createWhatsAppUrl(
-    `Hi Ibhanan Assistant, I would like to learn about ${service.name} services in Guwahati.`,
-  );
+  const chatUrl = SITE_CONFIG.assistantChatUrl;
   const callbackUrl = createWhatsAppUrl(
     `Hi Ibhanan Home Care Service, please call me back regarding ${service.name}.`,
   );
