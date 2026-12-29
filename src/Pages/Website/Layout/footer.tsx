@@ -1,113 +1,159 @@
-import { MapPin, Leaf, MessageCircle, Camera, Share2, ArrowRight } from "lucide-react";
-import { createWhatsAppUrl } from "../utils/whatsapp";
+import { MapPin, Phone, Mail, Sparkles, ArrowRight } from "lucide-react";
+import BrandLogo from "../Components/BrandLogo";
+import MobileChatBar from "../Components/MobileChatBar";
+import {
+  SERVICES_LIST,
+  SITE_CONFIG,
+  createWhatsAppUrl,
+} from "../utils/whatsapp";
 
 const Footer = () => {
-  const enquiryUrl = createWhatsAppUrl(
-    "Hi, I have a question about booking a stay at Polo Lolad Resort. Please help me with the details.",
+  const assistantUrl = createWhatsAppUrl(
+    "Hi Ibhanan Assistant, I need help choosing the right home care service in Guwahati.",
   );
 
-  return (
-    <footer id="book" className="relative text-white overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{
-          backgroundImage: "url('/images/river-morning.png')",
-        }}
-      />
-      <div className="absolute inset-0 bg-[#1a2620]/80" />
+  const quickLinks = [
+    { name: "Home", href: "/" },
+    { name: "Services", href: "/#services" },
+    { name: "How It Works", href: "/#how-it-works" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "#contact" },
+  ];
 
-      {/* Top Wavy/Curved Border effect (optional subtle) */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16">
-        
-        {/* CTA Center Section */}
-        <div className="text-center max-w-xl mx-auto">
-          <div className="flex items-center justify-center gap-4 mb-3">
-            <span className="h-[1px] w-12 bg-[#D9B982]/60" />
-            <p className="text-[11px] tracking-[0.2em] text-[#D9B982] uppercase">
-              Your Majuli Escape Awaits
+  return (
+    <footer
+      id="contact"
+      className="relative bg-[#FAF8F3] text-[#1E261F] border-t border-[#E5E8DF] overflow-hidden"
+    >
+      {/* Main Footer Content */}
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-14 pb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-0">
+          {/* Column 1: Brand */}
+          <div className="lg:col-span-4 lg:pr-8">
+            <BrandLogo size="lg" />
+            <p className="mt-5 text-[15px] leading-relaxed text-[#525D53] max-w-xs">
+              Trusted home care services in Guwahati for your loved ones.
             </p>
-            <span className="h-[1px] w-12 bg-[#D9B982]/60" />
           </div>
 
-          <h2 className="font-serif text-3xl md:text-4xl text-[#F5F0E6] mb-6">
-            Book Your Stay Today
-          </h2>
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-2 lg:border-l lg:border-[#E5E8DF] lg:pl-8">
+            <h3 className="text-[17px] font-semibold text-[#1D5B26] mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5 text-[15px] text-[#374138]">
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="hover:text-[#1D5B26] transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <a
-            href={enquiryUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 bg-[#D9B982] text-[#2C3E35] font-medium px-6 py-3 rounded-full hover:bg-[#c7a66d] transition text-sm"
-          >
-            Contact Us <ArrowRight size={16} />
-          </a>
+          {/* Column 3: Our Services */}
+          <div className="lg:col-span-3 lg:border-l lg:border-[#E5E8DF] lg:pl-8">
+            <h3 className="text-[17px] font-semibold text-[#1D5B26] mb-4">
+              Our Services
+            </h3>
+            <ul className="space-y-2.5 text-[15px] text-[#374138]">
+              {SERVICES_LIST.map((service) => (
+                <li key={service.name}>
+                  <a
+                    href={service.href}
+                    className="hover:text-[#1D5B26] transition-colors"
+                  >
+                    {service.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Get in Touch */}
+          <div className="lg:col-span-3 lg:border-l lg:border-[#E5E8DF] lg:pl-8">
+            <h3 className="text-[17px] font-semibold text-[#1D5B26] mb-4">
+              Get in Touch
+            </h3>
+            <ul className="space-y-3 text-[15px] text-[#374138]">
+              <li className="flex items-center gap-3">
+                <MapPin size={18} className="text-[#1D5B26] shrink-0" />
+                <span>{SITE_CONFIG.city}</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone size={18} className="text-[#1D5B26] shrink-0" />
+                <a
+                  href={`tel:${SITE_CONFIG.whatsappNumber}`}
+                  className="hover:text-[#1D5B26] transition-colors"
+                >
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail size={18} className="text-[#1D5B26] shrink-0" />
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="hover:text-[#1D5B26] transition-colors"
+                >
+                  {SITE_CONFIG.email}
+                </a>
+              </li>
+            </ul>
+
+            <a
+              href={assistantUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 bg-[#1D5B26] hover:bg-[#14401B] text-white text-sm font-medium px-5 py-3 rounded-full transition-colors shadow-sm"
+            >
+              <Sparkles size={16} />
+              <span>Chat with Ibhanan Assistant</span>
+              <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white/10 my-10" />
-
-        {/* Bottom Contact Info & Socials */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-gray-200">
-          
-          {/* Address */}
-          <div className="flex items-start gap-2 text-center md:text-left">
-            <MapPin size={18} className="text-[#D9B982] shrink-0 mt-0.5" />
-            <p className="leading-relaxed">
-              2 No. Phutuki, Garamur Satra Road,<br />
-              Majuli, Assam – 785104
-            </p>
-          </div>
-
-          {/* Phone */}
-          <div className="flex items-center gap-2">
-            <MessageCircle size={18} className="text-[#D9B982]" />
-            <a
-              href={createWhatsAppUrl(
-                "Hi, I would like to enquire about Polo Lolad Resort.",
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-[#D9B982] transition"
-            >
-              +91 60009 83575
+        {/* Bottom Copyright Bar */}
+        <div className="mt-12 pt-6 border-t border-[#E5E8DF] flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#525D53]">
+          <p>
+            © {SITE_CONFIG.year} {SITE_CONFIG.fullName}. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            <a href="#contact" className="hover:text-[#1D5B26] transition-colors">
+              Privacy Policy
+            </a>
+            <span className="text-[#C9D1C2]" aria-hidden="true">
+              |
+            </span>
+            <a href="#contact" className="hover:text-[#1D5B26] transition-colors">
+              Terms of Service
             </a>
           </div>
-
-          {/* Brand */}
-          <div className="flex items-center gap-2">
-            <Leaf size={18} className="text-[#D9B982]" />
-            <span className="font-serif text-[#F5F0E6]">Polo Lolad Resort</span>
-          </div>
-
-          {/* Socials */}
-          <div className="flex items-center gap-3">
-            <a
-              href={createWhatsAppUrl(
-                "Hi, I would like to enquire about Polo Lolad Resort.",
-              )}
-              target="_blank"
-              rel="noreferrer"
-              className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center hover:bg-[#D9B982] hover:text-[#2C3E35] transition"
-            >
-              <MessageCircle size={16} />
-            </a>
-            <a
-              href="#"
-              className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center hover:bg-[#D9B982] hover:text-[#2C3E35] transition"
-            >
-              <Share2 size={16} />
-            </a>
-            <a
-              href="#"
-              className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center hover:bg-[#D9B982] hover:text-[#2C3E35] transition"
-            >
-              <Camera size={16} />
-            </a>
-          </div>
-
         </div>
       </div>
+
+      {/* Subtle Sage Wave Decoration */}
+      <svg
+        viewBox="0 0 1440 72"
+        preserveAspectRatio="none"
+        className="w-full h-12 sm:h-16 block -mt-6 pointer-events-none select-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,48 C240,18 480,68 720,42 C960,16 1200,56 1440,28 L1440,72 L0,72 Z"
+          fill="#EBF2E2"
+        />
+        <path
+          d="M0,60 C320,38 640,70 960,48 C1180,34 1340,48 1440,42 L1440,72 L0,72 Z"
+          fill="#E1ECD4"
+          opacity="0.7"
+        />
+      </svg>
+      <MobileChatBar />
     </footer>
   );
 };

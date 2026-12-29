@@ -1,0 +1,180 @@
+/* Mobile-first responsive overrides scoped to .website */
+
+/* Reserve space for the floating AI assistant bar on all viewports */
+.website {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 767px) {
+  .website {
+    padding-bottom: 5.25rem;
+  }
+
+  /* Tighter horizontal rhythm on phones */
+  .website .mobile-pad {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Compact hero heading & buttons */
+  .website .hero-mobile-compact h1 {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  .website .hero-mobile-compact p {
+    font-size: 0.95rem;
+  }
+
+  /* Services: crisp 2x2 grid on mobile */
+  .website .services-grid-mobile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .website .services-grid-mobile .service-card-img {
+    height: 7.25rem;
+  }
+
+  .website .services-grid-mobile .service-card-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    bottom: -1rem;
+    left: 0.625rem;
+  }
+
+  .website .services-grid-mobile .service-card-body {
+    padding: 1.5rem 0.75rem 0.5rem;
+  }
+
+  .website .services-grid-mobile .service-card-body h3 {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+
+  .website .services-grid-mobile .service-card-body p {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .website .services-grid-mobile .service-card-footer {
+    padding: 0.25rem 0.625rem 0.75rem;
+  }
+
+  .website .services-grid-mobile .service-card-cta {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.5rem;
+    gap: 0.3rem;
+  }
+
+  /* 2x2 grids for features and trust pillars on phones */
+  .website .mobile-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  /* How It Works: clean vertical timeline on phones */
+  .website .hiw-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .website .hiw-timeline-item {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 0.875rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .website .hiw-timeline-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 1.375rem;
+    top: 2.9rem;
+    bottom: -0.75rem;
+    width: 1.5px;
+    background: rgba(29, 91, 38, 0.22);
+  }
+
+  .website .hiw-timeline-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .website .hiw-timeline-item p {
+    max-width: none;
+  }
+}
+
+/* Floating AI Assistant Bar (desktop + mobile) */
+.website .ibhanan-ai-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(0.875rem + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.website .ibhanan-ai-bar {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  background: #08180c;
+  border: 1px solid rgba(184, 242, 125, 0.22);
+  box-shadow: 0 14px 38px rgba(8, 24, 12, 0.34), 0 2px 10px rgba(0, 0, 0, 0.2);
+  pointer-events: auto;
+}
+
+.website .ibhanan-ai-aurora {
+  position: absolute;
+  inset: -40% -15%;
+  background:
+    radial-gradient(45% 80% at 32% 55%, rgba(34, 139, 72, 0.65) 0%, rgba(16, 78, 42, 0.15) 60%, transparent 100%),
+    radial-gradient(42% 75% at 62% 45%, rgba(158, 224, 110, 0.55) 0%, rgba(28, 125, 88, 0.25) 55%, transparent 100%),
+    radial-gradient(35% 70% at 78% 60%, rgba(20, 184, 166, 0.52) 0%, rgba(6, 78, 59, 0.1) 70%, transparent 100%),
+    radial-gradient(30% 60% at 50% 68%, rgba(250, 204, 107, 0.34) 0%, transparent 70%);
+  filter: blur(22px);
+  opacity: 0.95;
+  animation: ibhananAuroraShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes ibhananAuroraShift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+}
+
+@media (max-width: 767px) {
+  .website .ibhanan-ai-dock {
+    bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+    padding: 0 0.75rem;
+  }
+
+  .website .ibhanan-ai-bar {
+    border-radius: 1rem;
+  }
+}

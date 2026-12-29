@@ -1,6 +1,29 @@
 .website {
+  --brand-green: #1d5b26;
+  --brand-green-dark: #14401b;
+  --brand-green-mid: #276e31;
+  --brand-green-soft: #eef4e7;
+  --brand-green-tint: #f4f8ef;
+  --brand-cream: #faf8f3;
+  --brand-surface: #ffffff;
+  --brand-ink: #1e261f;
+  --brand-muted: #525d53;
+  --brand-border: #e5e8df;
+  --brand-heart: #c81e3f;
+
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
+}
+
+.website .font-serif {
+  font-family: "Lora", "DM Serif Display", Georgia, serif;
+}
+
+.website .font-sans {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 .website .text-xs {

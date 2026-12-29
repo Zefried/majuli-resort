@@ -9,6 +9,8 @@ import { DashboardHome } from "../Pages/Dashboard/DashboardHome";
 import Explore from "../Pages/Website/Pages/Explore";
 import Food from "../Pages/Website/Pages/Food";
 import Home from "../Pages/Website/Pages/Home";
+import ElderCare from "../Pages/Website/Pages/ElderCare";
+import ServiceDetail from "../Pages/Website/Pages/ServiceDetail";
 import Life from "../Pages/Website/Pages/Life";
 import Stay from "../Pages/Website/Pages/Stay";
 import { getFlattenedRoutes } from "../config/navigation";
@@ -95,6 +97,14 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />,
+      },
+      {
+        path: "/services/elder-care",
+        element: <ElderCare />,
+      },
+      {
+        path: "/services/:slug",
+        element: <ServiceDetail />,
       },
       {
         path: "/stay",
