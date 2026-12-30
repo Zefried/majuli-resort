@@ -1,9 +1,13 @@
-import { RouterProvider } from 'react-router-dom'
-import router from './Routes'
-
+import { RouterProvider } from "react-router-dom";
+import router from "./Routes";
+import { LanguageProvider } from "./Pages/Website/Context/LanguageContext";
 
 function App() {
-  return <RouterProvider router={router} />
+  return (
+    <LanguageProvider>
+      <RouterProvider router={router} />
+    </LanguageProvider>
+  );
 }
 
-export default App
+export default App;

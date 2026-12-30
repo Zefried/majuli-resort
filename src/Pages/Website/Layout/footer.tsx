@@ -1,10 +1,39 @@
-import { MapPin, Phone, Mail, Sparkles, ArrowRight } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Sparkles,
+  ArrowRight,
+  MessageCircle,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 import BrandLogo from "../Components/BrandLogo";
 import MobileChatBar from "../Components/MobileChatBar";
 import {
   SERVICES_LIST,
   SITE_CONFIG,
+  SOCIAL_LINKS,
 } from "../utils/whatsapp";
+
+const FacebookIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+    <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4z" />
+  </svg>
+);
+
+const InstagramIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const YoutubeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+    <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2L10 15.2z" />
+  </svg>
+);
 
 const Footer = () => {
   const assistantUrl = SITE_CONFIG.assistantChatUrl;
@@ -12,9 +41,16 @@ const Footer = () => {
   const quickLinks = [
     { name: "Home", href: "/" },
     { name: "Services", href: "/#services" },
-    { name: "How It Works", href: "/#how-it-works" },
-    { name: "About", href: "/#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "About Us", href: "/#about" },
+    { name: "Reviews", href: "/#testimonials" },
+    { name: "Enquiry", href: "/#enquiry" },
+  ];
+
+  const socialItems = [
+    { name: "WhatsApp", href: SOCIAL_LINKS.whatsapp, icon: () => <MessageCircle size={16} /> },
+    { name: "Facebook", href: SOCIAL_LINKS.facebook, icon: FacebookIcon },
+    { name: "Instagram", href: SOCIAL_LINKS.instagram, icon: InstagramIcon },
+    { name: "YouTube", href: SOCIAL_LINKS.youtube, icon: YoutubeIcon },
   ];
 
   return (
@@ -22,15 +58,32 @@ const Footer = () => {
       id="contact"
       className="relative bg-[#FAF8F3] text-[#1E261F] border-t border-[#E5E8DF] overflow-hidden"
     >
-      {/* Main Footer Content */}
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-14 pb-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-0">
-          {/* Column 1: Brand */}
+          {/* Column 1: Brand + Socials */}
           <div className="lg:col-span-4 lg:pr-8">
             <BrandLogo size="lg" />
             <p className="mt-5 text-[15px] leading-relaxed text-[#525D53] max-w-xs">
-              Trusted home care services in Guwahati for your loved ones.
+              Trusted home care and home-healthcare services in Guwahati &amp;
+              beyond for your loved ones.
             </p>
+            <div className="mt-5 flex items-center gap-2.5">
+              {socialItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={item.name}
+                    className="w-9 h-9 rounded-full bg-white border border-[#DCE6D2] text-[#1D5B26] hover:bg-[#1D5B26] hover:text-white flex items-center justify-center transition-colors shadow-xs"
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           {/* Column 2: Quick Links */}
@@ -60,12 +113,12 @@ const Footer = () => {
             <ul className="space-y-2.5 text-[15px] text-[#374138]">
               {SERVICES_LIST.map((service) => (
                 <li key={service.name}>
-                  <a
-                    href={service.href}
+                  <Link
+                    to={service.href}
                     className="hover:text-[#1D5B26] transition-colors"
                   >
                     {service.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -94,7 +147,7 @@ const Footer = () => {
                 <Mail size={18} className="text-[#1D5B26] shrink-0" />
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-[#1D5B26] transition-colors"
+                  className="hover:text-[#1D5B26] transition-colors break-all"
                 >
                   {SITE_CONFIG.email}
                 </a>

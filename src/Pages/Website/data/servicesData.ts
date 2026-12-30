@@ -168,6 +168,78 @@ export const SERVICES_DATA: Record<string, ServiceDetailData> = {
     ],
   },
 
+  "bedridden-patient-care": {
+    slug: "bedridden-patient-care",
+    name: "Bedridden Patient Care",
+    heroTitle: "Bedridden Patient",
+    heroAccent: "Care at Home",
+    heroSubtitle:
+      "Dedicated, dignified round-the-clock care for bedridden and immobile loved ones with bedsore prevention and hygiene support.",
+    heroImage: "/images/service-patient.jpg",
+    supportImage: "/images/service-patient.jpg",
+    seoTitle: "Bedridden Patient Care in Guwahati | Ibhanan Home Care Service",
+    seoDescription:
+      "Specialized bedridden patient caregivers in Guwahati for turning schedules, bedsore prevention, feeding, catheter hygiene, and 24/7 bedside care.",
+    features: [
+      "Bedsore Prevention",
+      "Sponge Bath & Hygiene",
+      "Feeding & Hydration",
+      "24/7 Bedside Turning",
+    ],
+    includedTitle: "Complete Bedridden Care Support",
+    includedSubtitle:
+      "Compassionate, trained attendants who maintain dignity, comfort, and medical routines for long-term bedridden patients.",
+    includedItems: [
+      "Scheduled turning and positioning every 2 hours to prevent bedsores",
+      "Full bed-bath, oral care, diaper changes, and linen hygiene",
+      "Assisted oral or tube feeding support per doctor guidance",
+      "Gentle range-of-motion exercises and wheelchair transfers",
+      "Daily vitals observation and regular updates to family members",
+    ],
+    plans: [
+      {
+        title: "Day Shift (12 hr)",
+        description: "Attentive daytime bedside care and hygiene.",
+        message:
+          "Hi Ibhanan Home Care Service, I would like details for the Bedridden Patient Day Shift plan.",
+      },
+      {
+        title: "Night Shift (12 hr)",
+        description: "Safe overnight turning and monitoring.",
+        message:
+          "Hi Ibhanan Home Care Service, I would like details for the Bedridden Patient Night Shift plan.",
+      },
+      {
+        title: "24/7 Live-in Care",
+        description: "Round-the-clock dedicated bedridden care.",
+        message:
+          "Hi Ibhanan Home Care Service, I would like details for the 24/7 Bedridden Patient Live-in plan.",
+      },
+    ],
+    faqs: [
+      {
+        question: "How do caregivers help prevent bedsores?",
+        answer:
+          "Our trained attendants follow strict 2-hour repositioning schedules, keep skin clean and dry, and monitor pressure points daily.",
+      },
+      {
+        question: "Can they assist with catheter or diaper care?",
+        answer:
+          "Yes, caregivers are experienced in hygienic diaper changes, bed-pan assistance, and coordinating with nurses for catheter care.",
+      },
+      {
+        question: "Can I combine a nurse and a bedside attendant?",
+        answer:
+          "Yes, we offer combined home-nursing visits alongside full-time bedside caretakers when clinical procedures are needed.",
+      },
+      {
+        question: "How soon can care start in Guwahati?",
+        answer:
+          "In most Guwahati neighborhoods, we arrange verified caregivers within 24 to 48 hours.",
+      },
+    ],
+  },
+
   "mother-baby-care": {
     slug: "mother-baby-care",
     name: "Mother & Baby Care",
