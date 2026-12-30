@@ -1,25 +1,92 @@
 import { Target, Eye, ShieldCheck } from "lucide-react";
 
-const teamMembers = [
+type TeamMember = {
+  name: string;
+  role: string;
+  initials: string;
+};
+
+const coreTeam: TeamMember[] = [
   {
-    name: "Care Operations Lead",
-    role: "Founder & Director",
-    bio: "Leading Ibhanan's mission to bring dignified, verified home care to families across Guwahati and Assam.",
-    image: "/images/elder-support.jpg",
+    name: "Sasanka Gogoi",
+    role: "Founder & Head of Operation",
+    initials: "SG",
   },
   {
-    name: "Senior Nursing Coordinator",
-    role: "Head of Clinical Care",
-    bio: "Oversees nurse onboarding, post-surgery care plans, and clinical quality checks for every patient.",
-    image: "/images/service-nursing.jpg",
+    name: "Manshi Chetry Gogoi",
+    role: "Head - Finance & Accounts",
+    initials: "MG",
   },
   {
-    name: "Family Support Manager",
-    role: "Caregiver Matching & Welfare",
-    bio: "Connects families with the right trained caregiver and provides rapid replacement support.",
-    image: "/images/hero-elder-care.jpg",
+    name: "Suraj Chetry",
+    role: "Head - Digital Media & Marketing",
+    initials: "SC",
+  },
+  {
+    name: "Prabhat Chetia",
+    role: "Head - Client Relation",
+    initials: "PC",
+  },
+  {
+    name: "Rina Daimary",
+    role: "Manager (Home Health Care)",
+    initials: "RD",
+  },
+  {
+    name: "Nirmali Borah",
+    role: "Asst Manager (Home Health Care)",
+    initials: "NB",
+  },
+  {
+    name: "Mina Chetry",
+    role: "Sr. Executive (Home Health Care)",
+    initials: "MC",
+  },
+  {
+    name: "Biju Newar",
+    role: "Multi Tasking Staff",
+    initials: "BN",
+  },
+  {
+    name: "Rupali Mudi",
+    role: "Senior Nursing Staff",
+    initials: "RM",
   },
 ];
+
+const consultants: TeamMember[] = [
+  {
+    name: "Trishayula Das (Mitali)",
+    role: "Consultant",
+    initials: "TD",
+  },
+  {
+    name: "Khogen Bonik",
+    role: "Consultant",
+    initials: "KB",
+  },
+  {
+    name: "Tantush Kumar Nath",
+    role: "Consultant",
+    initials: "TK",
+  },
+];
+
+const TeamCard = ({ member }: { member: TeamMember }) => (
+  <article className="flex items-center gap-4 bg-[#FAF8F3] border border-[#E5E8DF] hover:border-[#1D5B26]/35 rounded-2xl p-4 sm:p-5 transition-colors">
+    <div className="w-12 h-12 rounded-full bg-[#EEF4E7] border border-[#DCE6D2] text-[#1D5B26] font-serif font-semibold text-base flex items-center justify-center shrink-0">
+      {member.initials}
+    </div>
+    <div className="min-w-0">
+      <h4 className="text-[15px] sm:text-base font-semibold text-[#1E261F] leading-snug">
+        {member.name}
+      </h4>
+      <p className="text-xs sm:text-sm text-[#1D5B26] font-medium mt-0.5 leading-snug">
+        {member.role}
+      </p>
+    </div>
+  </article>
+);
 
 const AboutUsSection = () => {
   return (
@@ -90,32 +157,23 @@ const AboutUsSection = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {teamMembers.map((member) => (
-              <article
-                key={member.name}
-                className="bg-[#FAF8F3] border border-[#E5E8DF] rounded-2xl overflow-hidden shadow-xs"
-              >
-                <div className="h-52 overflow-hidden bg-[#EAECE6]">
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <div className="p-5">
-                  <h4 className="text-[17px] font-semibold text-[#1E261F]">
-                    {member.name}
-                  </h4>
-                  <p className="text-sm font-medium text-[#1D5B26] mt-0.5">
-                    {member.role}
-                  </p>
-                  <p className="mt-2.5 text-sm text-[#525D53] leading-relaxed">
-                    {member.bio}
-                  </p>
-                </div>
-              </article>
+          {/* Core Team Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {coreTeam.map((member) => (
+              <TeamCard key={member.name} member={member} />
             ))}
+          </div>
+
+          {/* Consultants */}
+          <div className="mt-10">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1D5B26] mb-4">
+              Consultants
+            </h4>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {consultants.map((member) => (
+                <TeamCard key={member.name} member={member} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
