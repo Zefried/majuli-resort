@@ -25,6 +25,7 @@ const Header = () => {
   const { pathname } = useLocation();
   const { lang, setLang } = useSiteLanguage();
   const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
   const isServicePage = pathname.startsWith("/services");
 
   const requestCareUrl = createWhatsAppUrl(
@@ -45,7 +46,7 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: "About Us", href: isHome ? "#about" : "/#about" },
+    { name: "About Us", to: "/about", active: isAbout },
     { name: "Reviews", href: isHome ? "#testimonials" : "/#testimonials" },
     { name: "Contact", href: "#contact" },
   ];
@@ -105,15 +106,29 @@ const Header = () => {
             )}
           </div>
 
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="hover:text-[#1D5B26] transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.to ? (
+              <Link
+                key={link.name}
+                to={link.to}
+                className={`transition-colors ${
+                  link.active
+                    ? "text-[#1D5B26] border-b-2 border-[#1D5B26] pb-0.5"
+                    : "hover:text-[#1D5B26]"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                className="hover:text-[#1D5B26] transition-colors"
+              >
+                {link.name}
+              </a>
+            ),
+          )}
         </nav>
 
         {/* Right Controls: Language Switcher + Call + Request Care */}
@@ -218,16 +233,27 @@ const Header = () => {
             </div>
           </div>
 
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="py-1.5 text-base font-medium text-[#1E261F] hover:text-[#1D5B26]"
-            >
-              {link.name}
-            </a>
-          ))}
+          {navLinks.map((link) =>
+            link.to ? (
+              <Link
+                key={link.name}
+                to={link.to}
+                onClick={() => setMobileOpen(false)}
+                className="py-1.5 text-base font-medium text-[#1E261F] hover:text-[#1D5B26]"
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="py-1.5 text-base font-medium text-[#1E261F] hover:text-[#1D5B26]"
+              >
+                {link.name}
+              </a>
+            ),
+          )}
 
           <div className="mt-2 grid grid-cols-2 gap-2.5">
             <a

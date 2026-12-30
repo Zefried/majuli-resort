@@ -9,6 +9,7 @@ import { DashboardHome } from "../Pages/Dashboard/DashboardHome";
 import Explore from "../Pages/Website/Pages/Explore";
 import Food from "../Pages/Website/Pages/Food";
 import Home from "../Pages/Website/Pages/Home";
+import About from "../Pages/Website/Pages/About";
 import ElderCare from "../Pages/Website/Pages/ElderCare";
 import ServiceDetail from "../Pages/Website/Pages/ServiceDetail";
 import Life from "../Pages/Website/Pages/Life";
@@ -97,6 +98,10 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />,
+      },
+      {
+        path: "/about",
+        element: <About />,
       },
       {
         path: "/services/elder-care",
